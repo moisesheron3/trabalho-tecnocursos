@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <header>
+    Tercnocurso - curso de tecnologia
+   </header> 
+
+<h3>
+   Escolha o curso para saber mais:
+
+</h3>
+<ul>
+    <li onclick="carregarCurso('javaScript')">
+        curso de javascript
+    </li>
+    <li onclick="carregarCurso('python')">
+        curso de python
+    </li> 
+    <li onclick="carregarCurso('hmtl')">
+        curso de hmtl
+    </li>
+</ul>
+<button href="index2.html" id="link">Mais cursos</button>
+
+<div id="detalhe"></div>
+
+<footer>
+    Tercnocurso. Todos os dereitos reservados. 
+    <p>Telefone: 31 92222 3333</p>
+    <a href="https://www.instagram.com/" style="text-decoration: none; color: black;">instagram</a>
+
+</footer>
+<script>
+    async function carregarCurso(cursos) {
+        try{
+
+            document.getElementById("detalhe").innerHTML = "Carregando informaçoes...";
+            await new Promise(resolve => setTimeout(resolve,2000));
+
+            let mensagens = {
+                "javaScript": " javascript fhuseGY",
+
+                "python": "python  fhuseGY",
+
+                "hmtl": " hmtl fhuseGY",
+            
+            }
+            document.getElementById("detalhe").innerHTML= mensagens[cursos];
+    
+
+           
+        }  catch (erro) {
+            document.getElementById("detalhe").innerHTML= `erro ocorrido ${erro}`
+
+            }
+        
+    }
+</script>
+
+
+</body>
+</html>
